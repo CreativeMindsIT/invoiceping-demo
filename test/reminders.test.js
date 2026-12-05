@@ -38,4 +38,18 @@ describe('reminders', () => {
     assert.equal(shouldSendReminder(invoice, TODAY), false);
     assert.deepEqual(buildReminders([invoice], TODAY), []);
   });
+
+  it('does not send a reminder for a paid overdue invoice', () => {
+    const invoice = {
+      id: 'INV-1002',
+      customer: 'Karim El-Sayed',
+      amount: 3200,
+      dueDate: '2026-11-01',
+      status: 'paid',
+    };
+
+    assert.ok(daysOverdue(invoice, TODAY) > 0);
+    assert.equal(shouldSendReminder(invoice, TODAY), false);
+    assert.deepEqual(buildReminders([invoice], TODAY), []);
+  });
 });
