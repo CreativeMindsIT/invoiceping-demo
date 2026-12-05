@@ -1,0 +1,82 @@
+[
+  {
+    "id": "INV-1001",
+    "customer": "Amira Hassan",
+    "email": "amira.hassan@example.com",
+    "amount": 1850,
+    "currency": "EGP",
+    "dueDate": "2026-11-15",
+    "status": "open",
+    "reminders_sent": 1
+  },
+  {
+    "id": "INV-1002",
+    "customer": "Karim El-Sayed",
+    "email": "karim.elsayed@example.com",
+    "amount": 3200,
+    "currency": "EGP",
+    "dueDate": "2026-11-01",
+    "status": "paid",
+    "reminders_sent": 2
+  },
+  {
+    "id": "INV-1003",
+    "customer": "Nour Abdelrahman",
+    "email": "nour.abdelrahman@example.com",
+    "amount": 950,
+    "currency": "EGP",
+    "dueDate": "2026-11-20",
+    "status": "paid",
+    "reminders_sent": 1
+  },
+  {
+    "id": "INV-1004",
+    "customer": "Yasmine Farouk",
+    "email": "yasmine.farouk@example.com",
+    "amount": 1425,
+    "currency": "EGP",
+    "dueDate": "2026-11-28",
+    "status": "open",
+    "reminders_sent": 0
+  },
+  {
+    "id": "INV-1005",
+    "customer": "Omar Mansour",
+    "email": "omar.mansour@example.com",
+    "amount": 1000,
+    "currency": "EGP",
+    "dueDate": "2026-12-01",
+    "status": "open",
+    "reminders_sent": 0
+  },
+  {
+    "id": "INV-1006",
+    "customer": "Layla Ibrahim",
+    "email": "layla.ibrahim@example.com",
+    "amount": 2750,
+    "currency": "EGP",
+    "dueDate": "2026-10-25",
+    "status": "paid",
+    "reminders_sent": 3
+  },
+  {
+    "id": "INV-1007",
+    "customer": "Tarek Nabil",
+    "email": "tarek.nabil@example.com",
+    "amount": 2100,
+    "currency": "EGP",
+    "dueDate": "2026-12-15",
+    "status": "open",
+    "reminders_sent": 0
+  },
+  {
+    "id": "INV-1008",
+    "customer": "Dina Mostafa",
+    "email": "dina.mostafa@example.com",
+    "amount": 780,
+    "currency": "EGP",
+    "dueDate": "2026-12-20",
+    "status": "open",
+    "reminders_sent": 0
+  }
+]
