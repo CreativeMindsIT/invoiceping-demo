@@ -29,7 +29,7 @@ Then open [http://localhost:3000](http://localhost:3000), or open `index.html` d
 
 ## GitHub Pages
 
-When Pages is enabled for this repo, the demo is at:
+Live demo (GitHub Pages):
 
 https://creativemindsit.github.io/invoiceping-demo/
 
