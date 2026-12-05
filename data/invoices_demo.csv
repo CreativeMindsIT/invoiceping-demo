@@ -1,0 +1,9 @@
+id,customer,email,amount,currency,dueDate,status,reminders_sent
+INV-1001,Amira Hassan,amira.hassan@example.com,1850,EGP,2026-11-15,open,1
+INV-1002,Karim El-Sayed,karim.elsayed@example.com,3200,EGP,2026-11-01,paid,2
+INV-1003,Nour Abdelrahman,nour.abdelrahman@example.com,950,EGP,2026-11-20,paid,1
+INV-1004,Yasmine Farouk,yasmine.farouk@example.com,1425,EGP,2026-11-28,open,0
+INV-1005,Omar Mansour,omar.mansour@example.com,1000,EGP,2026-12-01,open,0
+INV-1006,Layla Ibrahim,layla.ibrahim@example.com,2750,EGP,2026-10-25,paid,3
+INV-1007,Tarek Nabil,tarek.nabil@example.com,2100,EGP,2026-12-15,open,0
+INV-1008,Dina Mostafa,dina.mostafa@example.com,780,EGP,2026-12-20,open,0

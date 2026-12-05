@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InvoicePing — demo</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a222c;
+      --text: #e8eef4;
+      --muted: #8b9aab;
+      --accent: #3db8a0;
+      --accent-dim: #2a8f7c;
+      --open: #e8b84a;
+      --paid: #6ecf8e;
+      --border: #2a3542;
+      --font: "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, #1a3a35 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 0%, #1e2a3a 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+    }
+
+    .brand {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    #status {
+      margin: 1.25rem 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #0a1210;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: #4ecfb5;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-open { background: #3a3020; color: var(--open); }
+    .badge-paid { background: #1e3228; color: var(--paid); }
+
+    #reminder-panel {
+      margin-top: 1.75rem;
+      padding: 1.25rem 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    #reminder-panel h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    #reminder-panel .count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    #reminder-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    #reminder-list li { margin: 0.35rem 0; }
+
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 class="brand">InvoicePing</h1>
+      <p class="tagline">Preview overdue invoice reminders — demo data only.</p>
+    </header>
+
+    <p id="status">Loading…</p>
+
+    <div class="toolbar">
+      <button type="button" id="preview-btn" disabled>Preview reminders</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="invoices-table">
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th class="num">Amount</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th class="num">Days overdue</th>
+            <th class="num">Reminders sent</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <section id="reminder-panel" hidden>
+      <h2>Reminders that would be sent: <span class="count" id="reminder-count">0</span></h2>
+      <ol id="reminder-list"></ol>
+    </section>
+
+    <footer>All customers and emails are fictional. Fixed demo date: 2026-12-06.</footer>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
