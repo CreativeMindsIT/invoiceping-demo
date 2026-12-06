@@ -20,9 +20,8 @@ export function daysOverdue(invoice, today) {
  * @returns {boolean}
  */
 export function shouldSendReminder(invoice, today) {
-  // BUG (intentional for the live demo): ignores status, so paid invoices
-  // that are overdue still get reminders.
-  return daysOverdue(invoice, today) > 0;
+  // Only open invoices that are past due get reminders; paid ones never do.
+  return invoice.status === 'open' && daysOverdue(invoice, today) > 0;
 }
 
 /**
