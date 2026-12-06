@@ -38,4 +38,28 @@ describe('reminders', () => {
     assert.equal(shouldSendReminder(invoice, TODAY), false);
     assert.deepEqual(buildReminders([invoice], TODAY), []);
   });
+
+  it('does not send a reminder for a paid overdue invoice', () => {
+    const paid = {
+      id: 'INV-1003',
+      customer: 'Lina Farouk',
+      amount: 920,
+      dueDate: '2026-11-01',
+      status: 'paid',
+    };
+    const open = {
+      id: 'INV-1001',
+      customer: 'Amira Hassan',
+      amount: 1850,
+      dueDate: '2026-11-15',
+      status: 'open',
+    };
+
+    assert.ok(daysOverdue(paid, TODAY) > 0);
+    assert.equal(shouldSendReminder(paid, TODAY), false);
+    assert.equal(shouldSendReminder(open, TODAY), true);
+    assert.deepEqual(buildReminders([paid, open], TODAY), [
+      { id: 'INV-1001', customer: 'Amira Hassan', amount: 1850 },
+    ]);
+  });
 });
